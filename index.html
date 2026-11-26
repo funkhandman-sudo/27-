@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Fashion Team 1</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f6f6f4; --bg-tint:#eef1f6;
+  --ink:#141414; --ink-2:#3a3a3a; --ink-3:#6b6b6b; --ink-4:#9a9a9a;
+  --line:#e3e3e0; --line-2:#cfcfcb;
+  --navy:#1c2f57; --navy-2:#2f4a85; --navy-soft:#dfe5f1;
+  --gray-bar:#b9b9b4; --neg:#9b3b30;
+  --fact:#1c2f57; --plan:#5a6b45; --check:#a4691b;
+  --gutter:clamp(16px,5vw,72px);
+  --maxw:1180px;
+  --sans:"Inter","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;word-break:keep-all;overflow-x:hidden}
+.en{font-family:"Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.num{font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+b,strong{font-weight:700}
+
+/* ---------- top nav ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:calc(var(--maxw) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter);height:56px;display:flex;align-items:center;gap:20px}
+.brand{font-weight:700;font-size:12px;letter-spacing:.18em;white-space:nowrap}
+.nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);text-decoration:none;padding:6px 10px;border-radius:2px;white-space:nowrap;font-weight:500}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--navy);background:var(--navy-soft)}
+.btn{font:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:7px 14px;border-radius:2px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--navy);border-color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--navy);width:0;transition:width .15s}
+
+/* ---------- sections ---------- */
+section.slide{min-height:100vh;padding:112px var(--gutter) 88px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+section.slide.alt{background:var(--bg-soft)}
+.wrap{max-width:var(--maxw);margin:0 auto;width:100%}
+.kicker{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--navy);margin-bottom:22px}
+.kicker::after{content:"";height:1px;width:48px;background:var(--navy)}
+h2.title{font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.25;margin-bottom:14px}
+.lead{font-size:clamp(15px,1.5vw,17px);color:var(--ink-2);max-width:780px}
+.lead strong{color:var(--ink)}
+.block{margin-top:44px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);padding:24px;border-radius:2px}
+.alt .card{border-color:#e6e6e2}
+.label{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+.h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+.xs{font-size:12px}
+ul.dash{list-style:none}
+ul.dash li{position:relative;padding-left:14px;margin:4px 0;color:var(--ink-2);font-size:14px}
+ul.dash li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:1px;background:var(--ink-3)}
+
+/* status tags */
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:2px;border:1px solid currentColor;vertical-align:middle;white-space:nowrap;line-height:1.5}
+.tag.fact{color:var(--fact)} .tag.plan{color:var(--plan)} .tag.check{color:var(--check)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px;font-size:12px;color:var(--ink-3)}
+.note{margin-top:18px;border-left:2px solid var(--check);background:#fbf6ee;padding:10px 14px;font-size:12.5px;color:#6b4a17;line-height:1.6}
+.note b{color:#5a3c0f}
+.note + .note{margin-top:8px}
+
+/* ---------- 01 cover ---------- */
+#s1{background:#fff}
+.cover-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.18em;color:var(--ink-3);font-weight:600;padding-bottom:22px;border-bottom:1px solid var(--ink)}
+.cover-title{font-size:clamp(40px,7.4vw,96px);font-weight:700;letter-spacing:-.035em;line-height:.98;margin:48px 0 16px}
+.cover-sub{font-size:clamp(13px,1.4vw,16px);letter-spacing:.24em;color:var(--navy);font-weight:600}
+.cover-msg{margin-top:52px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch}
+.msg-main{font-size:clamp(22px,2.6vw,32px);font-weight:700;letter-spacing:-.025em;line-height:1.38}
+.msg-main em{font-style:normal;color:var(--navy);box-shadow:inset 0 -.32em 0 var(--navy-soft)}
+.proposal-box{background:var(--navy);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.proposal-box .label{color:#b9c5de}
+.formula{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.formula .n{font-size:clamp(44px,5vw,64px);font-weight:700;line-height:1}
+.formula .u{font-size:13px;color:#d4dcec;line-height:1.35}
+.formula .plus{font-size:28px;font-weight:300;color:#8fa0c4}
+.decisions{margin-top:36px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.decisions div{padding:18px 16px 18px 0;font-size:13.5px;color:var(--ink-2);border-right:1px solid var(--line);padding-left:16px}
+.decisions div:first-child{padding-left:0}
+.decisions div:last-child{border-right:0}
+.decisions .num{display:block;font-size:11px;color:var(--navy);font-weight:700;letter-spacing:.1em;margin-bottom:6px}
+.kpis{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.kpi{padding:4px 20px 4px 0}
+.kpi + .kpi{padding-left:20px;border-left:1px solid var(--line)}
+.kpi .v{font-size:clamp(22px,2.4vw,30px);font-weight:700;margin:6px 0 2px;letter-spacing:-.02em}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--ink-3)}
+.kpi .d{font-size:12.5px;color:var(--ink-3)}
+.arrow{color:var(--ink-4);font-weight:300;margin:0 4px}
+
+/* ---------- 02 finance ---------- */
+.fin-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.keys{display:flex;gap:16px;font-size:12px;color:var(--ink-3)}
+.keys i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.hbar{display:grid;grid-template-columns:86px 1fr;gap:6px 14px;align-items:center}
+.hbar .rl{font-size:13px;font-weight:600;color:var(--ink-2);grid-row:span 2}
+.track{position:relative;height:20px}
+.track .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--ink-3)}
+.bar{position:absolute;top:2px;height:16px;border-radius:1px;transition:width .9s cubic-bezier(.2,.7,.2,1),left .9s cubic-bezier(.2,.7,.2,1)}
+.bar.y26{background:var(--gray-bar)}
+.bar.y27{background:var(--navy)}
+.bar.negv{background:var(--neg)}
+.bv{position:absolute;top:0;font-size:12px;font-weight:600;white-space:nowrap;line-height:20px;font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums}
+.hbar .gap{grid-column:1/-1;height:10px}
+.fin-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.fin-table th,.fin-table td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+.fin-table th:first-child,.fin-table td:first-child{text-align:left}
+.fin-table thead th{font-size:11px;letter-spacing:.08em;color:var(--ink-3);font-weight:600;border-bottom:1px solid var(--ink)}
+.fin-table tr.em td{font-weight:700}
+.up{color:var(--navy);font-weight:600}
+.dn{color:var(--neg);font-weight:600}
+.callout2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.callout2 .card{border-top:3px solid var(--ink)}
+.callout2 .card.n{border-top-color:var(--navy)}
+.ratepair{display:flex;gap:20px;margin-top:10px;flex-wrap:wrap}
+.ratepair div .v{font-size:24px;font-weight:700}
+
+/* ---------- 03 org ---------- */
+.org{display:grid;grid-template-columns:1fr 3fr;gap:20px}
+.brandcol{border-top:3px solid var(--ink);padding-top:16px}
+.brandcol.ngc{border-top-color:var(--navy)}
+.brandhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.brandname{font-size:13px;letter-spacing:.2em;font-weight:700}
+.ngc .brandname{color:var(--navy)}
+.people{display:grid;gap:14px}
+.ngc .people{grid-template-columns:repeat(3,minmax(0,1fr))}
+.person{background:#fff;border:1px solid var(--line);padding:20px;display:flex;flex-direction:column}
+.person .role{font-size:11px;letter-spacing:.1em;color:var(--ink-3);font-weight:600;text-transform:uppercase}
+.person .nm{font-size:20px;font-weight:700;margin:6px 0 4px;letter-spacing:-.02em}
+.person .nm span{font-size:12px;font-weight:500;color:var(--ink-3);margin-left:6px;letter-spacing:0}
+.person .focus{font-size:13px;color:var(--ink-2);min-height:3.2em}
+.person .val{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2);font-size:12.5px;color:var(--navy);font-weight:500}
+.toggle{margin-top:14px;align-self:flex-start;font:inherit;font-size:12px;font-weight:600;background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 1px;cursor:pointer;color:var(--ink)}
+.toggle::after{content:" +"}
+.person.open .toggle::after{content:" −"}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.detail > div{overflow:hidden}
+.person.open .detail{grid-template-rows:1fr}
+.detail ul{padding-top:12px}
+.common{margin-top:20px;background:var(--bg-tint);border:1px solid #d6dceb;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:12px 24px;align-items:center}
+.common .label{color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid #cdd5e6;font-size:12.5px;padding:5px 10px;border-radius:2px;color:var(--ink-2)}
+.chip b{color:var(--navy);font-weight:700;margin-right:4px}
+.extline{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:12px 24px;align-items:center;border:1px dashed var(--line-2);padding:16px 20px;background:#fff}
+
+/* ---------- 04 graphic ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px}
+.step{position:relative;padding:22px 26px 22px 20px;background:#fff;border:1px solid var(--line);border-right:0}
+.step:last-child{border-right:1px solid var(--line)}
+.step.lead-step{background:var(--navy);color:#fff;border-color:var(--navy)}
+.step.lead-step .label{color:#b9c5de}
+.step .who{font-size:15px;font-weight:700;margin:6px 0 4px}
+.step .what{font-size:13px;color:var(--ink-2)}
+.step.lead-step .what{color:#dbe2f0}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:16px;height:16px;background:inherit;border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:2}
+.step.lead-step::after{border-color:var(--navy)}
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.cmp thead th{font-size:11px;letter-spacing:.08em;font-weight:700;border-bottom:1px solid var(--ink)}
+.cmp thead th.n{color:var(--navy)}
+.cmp td:first-child{color:var(--ink-3);font-weight:600;width:120px;white-space:nowrap}
+.season-tabs{display:flex;gap:0;border:1px solid var(--ink);width:max-content;margin-bottom:18px}
+.season-tabs button{font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;padding:7px 16px;background:#fff;border:0;cursor:pointer}
+.season-tabs button.on{background:var(--ink);color:#fff}
+.gfx{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center}
+.donut-wrap{position:relative;width:200px;height:200px}
+.donut-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut-c .v{font-size:38px;font-weight:700;line-height:1}
+.donut-c .s{font-size:12px;color:var(--ink-3);margin-top:6px}
+.grow{display:grid;grid-template-columns:130px 1fr 74px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.grow .gt{height:14px;background:#ecece8;position:relative}
+.grow .gt i{position:absolute;left:0;top:0;bottom:0;background:var(--navy);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.grow .gn{text-align:right;font-weight:600}
+.grow.total{border-bottom:1px solid var(--ink);font-weight:700}
+.extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+/* ---------- 05 alignment ---------- */
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px;counter-reset:c}
+.chain div{position:relative;border-top:2px solid var(--navy);padding:14px 10px 0 0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.chain div::before{counter-increment:c;content:"0" counter(c);display:block;font-family:Inter;font-size:11px;letter-spacing:.14em;color:var(--navy);margin-bottom:6px}
+.chain div:not(:last-child)::after{content:"→";position:absolute;right:-4px;top:-14px;color:var(--navy);font-weight:400;background:var(--bg-soft);padding:0 4px;font-size:16px}
+.align-table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+.align-table th,.align-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.align-table thead th{font-size:11px;letter-spacing:.08em;font-weight:700;color:var(--ink-3);border-bottom:1px solid var(--ink)}
+.align-table td:first-child{font-weight:700;white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--navy);margin-right:6px}
+.dot.o{background:transparent;border:1.5px solid var(--navy)}
+
+/* ---------- 06 cost ---------- */
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ledger .card{display:flex;flex-direction:column;gap:12px}
+.ledger .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ledger .big .v{font-size:32px;font-weight:700}
+.minibar{height:10px;background:#ecece8;position:relative;margin-top:4px}
+.minibar i{position:absolute;left:0;top:0;bottom:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink)}
+.split > div{padding:24px}
+.split > div + div{border-left:1px solid var(--ink);background:var(--navy);color:#fff}
+.split > div + div .label{color:#b9c5de}
+.split > div + div ul.dash li{color:#e1e7f3}
+.split > div + div ul.dash li::before{background:#8fa0c4}
+.split .h3{font-size:19px;margin-top:6px}
+
+/* ---------- 07 Q&A ---------- */
+.qa{border-top:1px solid var(--ink)}
+.q{border-bottom:1px solid var(--line)}
+.q > button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:56px 1fr 24px;gap:12px;align-items:center;padding:20px 0;cursor:pointer}
+.q > button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.q .qn{font-family:Inter;font-size:12px;letter-spacing:.12em;color:var(--navy);font-weight:700}
+.q .qt{font-size:clamp(16px,1.7vw,19px);font-weight:700;letter-spacing:-.015em}
+.q .qi{font-size:20px;font-weight:300;color:var(--ink-3);text-align:right;transition:transform .25s}
+.q.open .qi{transform:rotate(45deg)}
+.qa-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.qa-body > div{overflow:hidden}
+.q.open .qa-body{grid-template-rows:1fr}
+.qa-inner{display:grid;grid-template-columns:56px 1fr 1.3fr;gap:12px 24px;padding:0 0 24px}
+.qa-inner .col .label{margin-bottom:8px}
+.qa-inner .ans{font-size:14px;color:var(--ink-2)}
+.qa-inner .ans strong{color:var(--ink)}
+.qa-inner .key{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--navy)}
+
+/* ---------- 08 final ---------- */
+#s8{background:var(--ink);color:#fff}
+#s8 .kicker{color:#9fb0d4}
+#s8 .kicker::after{background:#9fb0d4}
+.final-quote{font-size:clamp(24px,3.6vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1.32;max-width:1040px}
+.final-quote em{font-style:normal;color:#a9bbe2}
+.four{margin-top:52px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #3d3d3d}
+.four div{padding:20px 18px 0 0}
+.four div + div{padding-left:18px;border-left:1px solid #3d3d3d}
+.four .num{font-size:12px;color:#9fb0d4;font-weight:700;letter-spacing:.12em}
+.four .t{font-size:16px;font-weight:700;margin-top:8px;letter-spacing:-.01em}
+.four .d{font-size:12.5px;color:#a8a8a8;margin-top:6px}
+.request{margin-top:52px;background:#fff;color:var(--ink);padding:30px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.request .rq{font-size:clamp(17px,1.9vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.45}
+.request .rq em{font-style:normal;color:var(--navy)}
+.checks{list-style:none;counter-reset:k}
+.checks li{counter-increment:k;display:grid;grid-template-columns:28px 1fr;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.checks li::before{content:"0" counter(k);font-family:Inter;font-size:11px;font-weight:700;color:var(--navy);padding-top:2px}
+.gov{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:12.5px;color:#b5b5b5}
+.gov div{border-top:1px solid #3d3d3d;padding-top:12px}
+.gov b{color:#fff}
+.foot{margin-top:40px;font-size:11px;color:#8a8a8a;letter-spacing:.12em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .cover-msg,.fin-layout,.request{grid-template-columns:1fr}
+  .org{grid-template-columns:1fr}
+  .decisions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .decisions div{border-right:0;border-bottom:1px solid var(--line);padding-left:0}
+  .decisions div:last-child{border-bottom:0}
+  .g4,.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .four div + div{border-left:0;padding-left:0}
+  .four div:nth-child(2n){padding-left:18px;border-left:1px solid #3d3d3d}
+}
+@media (max-width:760px){
+  body{font-size:14.5px}
+  .topbar-in{gap:10px}
+  .brand{display:none}
+  section.slide{min-height:auto;padding:92px 16px 64px}
+  .g2,.g3,.callout2,.ledger,.split,.gov{grid-template-columns:1fr}
+  .split > div + div{border-left:0;border-top:1px solid var(--ink)}
+  .ngc .people{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr;row-gap:20px}
+  .kpi:nth-child(3){padding-left:0;border-left:0}
+  .flow{grid-template-columns:1fr}
+  .step{border-right:1px solid var(--line);border-bottom:0}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step:not(:last-child)::after{right:auto;left:28px;top:auto;bottom:-9px;transform:rotate(135deg)}
+  .gfx{grid-template-columns:1fr;justify-items:center}
+  .gfx > div:last-child{width:100%}
+  .grow{grid-template-columns:96px 1fr 64px}
+  .chain{grid-template-columns:1fr 1fr;row-gap:24px}
+  .chain div:nth-child(2)::after{display:none}
+  .qa-inner{grid-template-columns:1fr;padding-left:0}
+  .qa-inner > .sp{display:none}
+  .q > button{grid-template-columns:40px 1fr 20px}
+  .common,.extline{grid-template-columns:1fr}
+  .four,.decisions{grid-template-columns:1fr}
+  .four div:nth-child(2n){padding-left:0;border-left:0}
+  .hbar{grid-template-columns:64px 1fr}
+  .tablewrap{overflow-x:auto}
+  .align-table td:first-child{white-space:normal}
+  .cmp td:first-child{white-space:normal;width:84px}
+  .request{padding:22px}
+}
+
+/* ---------- print ---------- */
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  html,body{background:#fff}
+  .topbar,.no-print{display:none!important}
+  section.slide{min-height:auto;padding:0 0 8mm;border:0;page-break-after:always;break-after:page;display:block}
+  section.slide:last-of-type{page-break-after:auto}
+  section.slide.alt{background:#fff}
+  .rv{opacity:1!important;transform:none!important}
+  .detail,.qa-body{grid-template-rows:1fr!important}
+  .q .qi,.toggle{display:none}
+  #s8{background:#fff;color:var(--ink)}
+  #s8 .final-quote em{color:var(--navy)}
+  #s8 .four .d,#s8 .gov{color:var(--ink-3)}
+  #s8 .gov b{color:var(--ink)}
+  #s8 .four,#s8 .four div+div,#s8 .gov div{border-color:var(--line)}
+  #s8 .request{border:1px solid var(--ink)}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.person,.step,.q,.grow,tr{break-inside:avoid}
+  .cover-title{margin-top:24px}
+  .bar,.grow .gt i{transition:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">FASHION TEAM 1 · 2027</div>
+    <nav class="nav" id="nav">
+      <a href="#s1">01 SUMMARY</a>
+      <a href="#s2">02 FINANCIAL</a>
+      <a href="#s3">03 ORGANIZATION</a>
+      <a href="#s4">04 GRAPHIC</a>
+      <a href="#s5">05 ALIGNMENT</a>
+      <a href="#s6">06 COST</a>
+      <a href="#s7">07 Q&amp;A</a>
+      <a href="#s8">08 PROPOSAL</a>
+    </nav>
+    <button class="btn" id="printBtn" type="button" title="인쇄 / PDF로 저장">PDF · 인쇄</button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+
+<!-- ============ 01 EXECUTIVE SUMMARY ============ -->
+<section class="slide" id="s1">
+  <div class="wrap">
+    <div class="cover-top rv"><span>01 — EXECUTIVE SUMMARY</span><span>패션사업부 패션1팀 · 경영진 보고</span></div>
+    <h1 class="cover-title rv">2027<br>FASHION TEAM 1</h1>
+    <div class="cover-sub en rv">Design Resource &amp; Core Graphic Strategy</div>
+
+    <div class="cover-msg rv">
+      <div>
+        <div class="label" style="margin-bottom:14px">Main Message</div>
+        <p class="msg-main">외부 IP 비용은 효율화하고,<br><em>자체 그래픽 개발 역량은 유지한다.</em></p>
+        <p class="lead small" style="margin-top:18px">외부 IP 비용 효율화와 메인 그래픽 디자이너 계약 유지는 상충하지 않습니다. 자체 그래픽·브랜드 고유 콘텐츠를 강화하는 2027년 방향에서, 원천 그래픽 개발 기능은 그 전략을 실행하는 수단입니다.</p>
+      </div>
+      <div class="proposal-box">
+        <div class="label">Final Proposal</div>
+        <div class="formula">
+          <span class="n num">4</span><span class="u">내부<br>디자인파트</span>
+          <span class="plus">+</span>
+          <span class="n num">1</span><span class="u">외부 메인<br>그래픽 디자이너</span>
+        </div>
+        <div style="font-size:14px;color:#dbe2f0">현행 인력 유지 · 서재이 디자이너 기존 12개월 계약, 월 350만 원 동일 조건 연장</div>
+      </div>
+    </div>
+
+    <div class="decisions rv">
+      <div><span class="num">01</span>내부 디자인 인력 <b>4명 유지</b></div>
+      <div><span class="num">02</span>서재이 디자이너 <b>12개월 계약 유지</b></div>
+      <div><span class="num">03</span>월 <b>350만 원</b> 기존 계약 금액 유지</div>
+      <div><span class="num">04</span>두 브랜드 <b>역할별 업무 배분</b> 적용</div>
+      <div><span class="num">05</span>대표상품·적중률·일정·수익성 <b>성과 관리</b></div>
+    </div>
+
+    <div class="kpis rv">
+      <div class="kpi"><div class="label">NGC 영업이익</div><div class="v num">−5.42<span class="arrow">→</span>+2.56<small> 억</small></div><div class="d">2026 예상 → 2027 ME 목표</div></div>
+      <div class="kpi"><div class="label">NGC 공헌이익률</div><div class="v num">25.6<span class="arrow">→</span>28.1<small> %</small></div><div class="d">+2.5%p 개선 계획</div></div>
+      <div class="kpi"><div class="label">2026SS 그래픽 적용</div><div class="v num">49<small> / 71개</small></div><div class="d">약 69% · 플래그십 포함 집계</div></div>
+      <div class="kpi"><div class="label">그래픽 계약</div><div class="v num">350<small> 만 원/월</small></div><div class="d">연 4,200만 원 · 기타판관비</div></div>
+    </div>
+
+    <div class="legend rv">
+      <span>표기 기준</span>
+      <span class="tag fact">FACT</span> 확인된 실적·현황
+      <span class="tag plan">PLAN</span> 2027 계획·목표
+      <span class="tag check">CHECK</span> 추가 검증 필요
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 FINANCIAL ============ -->
+<section class="slide alt" id="s2">
+  <div class="wrap">
+    <div class="kicker en rv">02 — Financial Review</div>
+    <h2 class="title rv">나이스고스트클럽은 2026년 공헌이익을 내고도 영업손실.<br>2027년은 구조를 바꿔 흑자 전환을 계획합니다.</h2>
+    <p class="lead rv">아래 손익은 <strong>나이스고스트클럽 브랜드 손익</strong>(간접비 제외 영업손익 기준)입니다. 2026년 공헌이익률 25.6%를 확보했지만 <strong>인건비와 기타판관비 부담으로 −5.42억 원의 영업손실</strong>이 예상됩니다. 디자인 조직을 포함한 사업부 전체의 비용 효율화가 필요하다는 점을 인정합니다.</p>
+
+    <div class="fin-layout block">
+      <div class="card rv">
+        <div class="chart-head">
+          <div><div class="label">NICEGHOSTCLUB 손익 비교</div><div class="xs muted">단위: 억 원 · VAT 제외</div></div>
+          <div class="keys"><span><i style="background:var(--gray-bar)"></i>2026 예상</span><span><i style="background:var(--navy)"></i>2027 ME 목표</span></div>
+        </div>
+        <div class="hbar" id="finChart"></div>
+        <div class="xs muted" style="margin-top:14px">2026: 1~6월 회계 · 7~10월 ERP · 11~12월 예상 / 2027: ME 시나리오. 2027 목표 외형매출 VAT 포함 90억 원.</div>
+      </div>
+
+      <div class="rv">
+        <table class="fin-table">
+          <thead><tr><th>항목</th><th>2026 예상</th><th>2027 목표</th><th>증감</th></tr></thead>
+          <tbody>
+            <tr><td>매출</td><td class="num">78.28</td><td class="num">81.82</td><td class="num up">+3.54</td></tr>
+            <tr><td>공헌이익</td><td class="num">20.07</td><td class="num">23.00</td><td class="num up">+2.93</td></tr>
+            <tr><td>공헌이익률</td><td class="num">25.6%</td><td class="num">28.1%</td><td class="num up">+2.5%p</td></tr>
+            <tr><td>인건비</td><td class="num">12.78</td><td class="num">12.32</td><td class="num up">−0.46</td></tr>
+            <tr><td>기타판관비</td><td class="num">12.72</td><td class="num">8.11</td><td class="num up">−4.61</td></tr>
+            <tr class="em"><td>영업이익</td><td class="num dn">−5.42</td><td class="num up">+2.56</td><td class="num up">+7.98</td></tr>
+            <tr class="em"><td>영업이익률</td><td class="num dn">−6.9%</td><td class="num up">+3.1%</td><td class="num up">+10.0%p</td></tr>
+          </tbody>
+        </table>
+        <div class="xs muted" style="margin-top:8px">증감은 제공 수치 간 단순 차이. 2027 시나리오별 영업손익: DR −0.2 · ME +2.6 · EX +5.3억 원 (월 고정비 1.70억 동일).</div>
+        <div class="card" style="margin-top:18px;padding:18px">
+          <div class="label">참고 · ISTKUNST 손익 <span class="tag fact" style="margin-left:4px">FACT</span> <span class="tag plan">PLAN</span></div>
+          <table class="fin-table" style="margin-top:8px">
+            <thead><tr><th></th><th>2026 예상</th><th>2027 ME</th></tr></thead>
+            <tbody>
+              <tr><td>매출</td><td class="num">13.2</td><td class="num">16.2</td></tr>
+              <tr><td>원가율</td><td class="num">99.3%</td><td class="num">42.5%</td></tr>
+              <tr><td>공헌이익</td><td class="num dn">−5.4</td><td class="num up">+3.7</td></tr>
+              <tr class="em"><td>영업손익</td><td class="num dn">−8.2</td><td class="num up">+0.6</td></tr>
+            </tbody>
+          </table>
+          <div class="xs muted" style="margin-top:8px">2026은 재고 소진 중심 운영(재고 18.5억 → 7.1억). 2027은 27SS 신규 37SKU·스팟 20SKU로 신규 상품 운영 재개 — 메인 디자인 인력이 필요한 이유입니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout2">
+      <div class="card rv">
+        <span class="tag fact">FACT · 2026</span>
+        <div class="h3" style="margin-top:10px">수익성 문제는 판관비 구조에 있었습니다</div>
+        <p class="small muted">공헌이익 20.07억 원 대비 인건비 12.78억 + 기타판관비 12.72억 원 = 25.50억 원. 상품 단계의 이익이 고정비를 흡수하지 못했습니다.</p>
+      </div>
+      <div class="card n rv">
+        <span class="tag plan">PLAN · 2027</span>
+        <div class="h3" style="margin-top:10px">인력 감축만이 아닌, 운영 방식의 변경</div>
+        <p class="small muted">공헌이익률 개선(상품 운영 방식) + 고정비(인건비+기타판관비) 25.5억 → 20.4억(−19.8%)을 함께 적용해 흑자 전환. 27SS SKU 211 → 149개(−29%), 기획수량 −49%, 광고비 6.70 → 4.42억 원. 개선 폭의 대부분은 상품 운영과 판관비 구조에서 나옵니다.</p>
+      </div>
+    </div>
+    <div class="note rv"><b>CHECK</b> NGC 기타판관비 12.72억 → 8.11억 원 축소의 <b>구체적 절감 항목</b>과, 서재이 디자이너 계약비(연 0.42억 원)의 <b>2027 기타판관비 반영 여부</b>는 추가 확인이 필요합니다. 본 보고서는 확인되지 않은 절감액을 산정하지 않습니다.</div>
+  </div>
+</section>
+
+<!-- ============ 03 ORGANIZATION ============ -->
+<section class="slide" id="s3">
+  <div class="wrap">
+    <div class="kicker en rv">03 — Organization Structure</div>
+    <h2 class="title rv">4명이 한 브랜드를 담당하는 조직이 아닙니다.</h2>
+    <p class="lead rv">2027년 이스트쿤스트 사업 재개로 업무가 재배분됩니다. <strong>나이스고스트클럽은 내부 상품 디자이너 3명이 상품군을 분담</strong>하고, 김다솜 파트장은 이스트쿤스트 메인과 공통 일정 관리를 맡습니다. 조직은 전체 인원수가 아니라 <strong>담당 브랜드와 업무 범위</strong>로 판단해야 합니다.</p>
+    <p class="xs muted rv" style="margin-top:10px"><span class="tag fact">FACT</span> 패션1팀 16명 중 패션디자인파트 4명 · 2027 ME 매출 목표 NGC 81.8억 / ISTKUNST 16.2억 (VAT 제외)</p>
+
+    <div class="org block">
+      <div class="brandcol rv">
+        <div class="brandhead"><span class="brandname">ISTKUNST</span><span class="xs muted">사업 재개 · 메인 1명</span></div>
+        <div class="people" id="istPeople"></div>
+      </div>
+      <div class="brandcol ngc rv">
+        <div class="brandhead"><span class="brandname">NICEGHOSTCLUB</span><span class="xs muted">상품군별 전문 분담 · 메인 3명</span></div>
+        <div class="people" id="ngcPeople"></div>
+      </div>
+    </div>
+
+    <div class="common rv">
+      <div class="label">공통 업무 · 연결</div>
+      <div class="chips">
+        <span class="chip"><b>김다솜</b>디자인파트 전체 일정·우선순위 조정</span>
+        <span class="chip"><b>김다솜</b>NGC 콜라보레이션 병행</span>
+        <span class="chip"><b>우지원</b>NGC 콜라보레이션 메인</span>
+        <span class="chip"><b>김민정</b>콜라보·시즌 개발 지원</span>
+        <span class="chip"><b>전원</b>전체 상품 개발 일정·프로덕트 관리 연계</span>
+      </div>
+    </div>
+    <div class="extline rv">
+      <div class="label" style="color:var(--navy)">외부 · 원천 그래픽</div>
+      <div class="small"><b>서재이</b> 외부 메인 그래픽 디자이너 — NGC 원천 그래픽을 개발해 김은정·우지원·김민정의 시즌·콜라보·익스클루시브 상품에 공급. 상품 디자이너 증원이 아닌 <b>공통 그래픽 기능</b>입니다. <span class="xs muted">(상세: 04)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 GRAPHIC ============ -->
+<section class="slide alt" id="s4">
+  <div class="wrap">
+    <div class="kicker en rv">04 — Graphic Development</div>
+    <h2 class="title rv">원천 그래픽과 상품 디자인은<br>연결되지만 같은 업무가 아닙니다.</h2>
+    <p class="lead rv">서재이 디자이너는 브랜드 초기 론칭부터 그래픽 개발을 담당해 왔고, 현재 다른 브랜드·프로젝트를 병행하지 않고 <strong>나이스고스트클럽 원천 그래픽을 전담</strong>합니다.</p>
+
+    <div class="flow block rv">
+      <div class="step lead-step"><div class="label">STEP 01</div><div class="who">서재이</div><div class="what">원천 그래픽 개발</div></div>
+      <div class="step"><div class="label">STEP 02</div><div class="who">내부 디자이너</div><div class="what">그래픽을 활용한 상품 기획 및 디자인</div></div>
+      <div class="step"><div class="label">STEP 03</div><div class="who">개발</div><div class="what">샘플 개발 · 수정 · 감수 · 생산 대응</div></div>
+      <div class="step"><div class="label">STEP 04</div><div class="who">출시</div><div class="what">상품 출시 및 판매</div></div>
+    </div>
+
+    <div class="tablewrap block rv">
+      <table class="cmp">
+        <thead><tr><th></th><th class="n">서재이 · 원천 그래픽 개발</th><th>내부 디자이너 · 상품 디자인·개발</th></tr></thead>
+        <tbody>
+          <tr><td>산출물</td><td>신규 그래픽·아트워크, 플래그십 포스터 등 원천 시각 자산</td><td>상품(SKU) — 소재·실루엣·컬러가 결정된 디자인과 샘플</td></tr>
+          <tr><td>주요 책임</td><td>그래픽 품질과 브랜드 시각적 일관성, 그래픽 수정·감수 대응</td><td>상품 기획, 상품 완성도, 샘플·생산 일정, 콜라보 진행</td></tr>
+          <tr><td>적용 범위</td><td>정규 시즌 · 콜라보 · 익스클루시브 · 플래그십 — 여러 상품군에 공통 공급</td><td>담당 상품군별(시즌 / 콜라보·스팟 / 익스클루시브·액세서리)</td></tr>
+          <tr><td>발생 시점</td><td>연중 — 시즌 사이클과 스팟·콜라보 일정에 맞춰 상시</td><td>연중 — 상품 개발 일정 기준</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card block rv">
+      <div class="chart-head">
+        <div><div class="label">그래픽 적용 현황</div><span class="tag fact" style="margin-top:6px">FACT</span></div>
+        <div class="season-tabs no-print" role="tablist">
+          <button type="button" class="on" data-season="26">2026SS</button>
+          <button type="button" data-season="27">2027SS</button>
+        </div>
+      </div>
+      <div class="gfx">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#ecece8" stroke-width="14"/>
+            <circle id="donutArc" cx="60" cy="60" r="50" fill="none" stroke="var(--navy)" stroke-width="14" stroke-dasharray="0 314.16" style="transition:stroke-dasharray .9s cubic-bezier(.2,.7,.2,1)"/>
+          </svg>
+          <div class="donut-c"><div class="v num" id="donutPct">69%</div><div class="s" id="donutSub">49 / 71개 그래픽 적용</div></div>
+        </div>
+        <div>
+          <div id="gfxRows"></div>
+          <div class="extra" id="gfxExtra"></div>
+          <div class="xs muted" id="gfxScope" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <div class="note"><b>해석 기준</b> 2026SS(아이템, 액세서리·플래그십 포함)와 2027SS(정규 의류 SKU)는 <b>집계 범위가 달라 적용률을 직접 비교하지 않습니다.</b> 그래픽 적용 상품의 매출·공헌이익은 별도 확인되지 않았으므로, 적용률을 매출 기여율로 해석하지 않습니다. 이 수치가 보여주는 것은 그래픽 개발 업무가 <b>시즌 전반과 주요 프로젝트에 걸쳐 지속 발생</b>한다는 사실입니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 ALIGNMENT ============ -->
+<section class="slide" id="s5">
+  <div class="wrap">
+    <div class="kicker en rv">05 — Business Alignment</div>
+    <h2 class="title rv">상품 수를 늘리는 대신,<br>반복 판매할 수 있는 브랜드 고유 상품을 만듭니다.</h2>
+    <p class="lead rv">2027년 전략은 신규 SKU와 초도 물량을 줄이고, 대표상품·캐리오버·리오더 중심으로 적중률을 높이는 것입니다. 상품 수가 줄수록 <strong>한 상품의 경쟁력을 결정하는 그래픽과 콘텐츠의 비중</strong>은 커집니다.</p>
+
+    <div class="block rv" style="background:var(--bg-soft);padding:26px 24px 22px">
+      <div class="label" style="margin-bottom:16px">외부 IP 효율화 → 자체 콘텐츠 전환 경로 <span class="tag plan" style="margin-left:6px">PLAN</span></div>
+      <div class="chain">
+        <div>외부 IP 의존도 조정</div>
+        <div>자체 그래픽 및 콘텐츠 강화</div>
+        <div>브랜드 고유 상품 개발</div>
+        <div>장기적인 대표상품 육성</div>
+      </div>
+      <p class="small" style="margin-top:20px;color:var(--ink-2)"><b>외부 IP 비용을 효율화하면서 자체 콘텐츠의 중요성을 높이는 전략이라면, 이를 개발하는 원천 그래픽 역량은 유지할 필요가 있습니다.</b></p>
+    </div>
+
+    <div class="grid g3 block">
+      <div class="card rv">
+        <span class="tag plan">NGC 2027 브랜드 전략</span>
+        <div class="h3" style="margin-top:10px">ORIGINAL IP · GRAPHIC ARCHIVE</div>
+        <ul class="dash">
+          <li>외부 IP를 단순 라이선스가 아닌 NGC의 시각으로 재해석</li>
+          <li>GHOST ANGELS / GHOST KEEPERS 등 자체 캐릭터·세계관 자산화</li>
+          <li>3STAR SYMBOL·시즌 일러스트 그래픽을 반복 가능한 브랜드 자산으로 축적</li>
+        </ul>
+        <p class="xs muted" style="margin-top:10px">“차별화의 핵심은 고유 콘텐츠” — 브랜드 사업계획서</p>
+      </div>
+      <div class="card rv">
+        <span class="tag fact">대표상품 실적</span>
+        <div class="h3" style="margin-top:10px">검증된 시그니처 상품</div>
+        <ul class="dash">
+          <li>3STAR ZIP HOODIE: 26년 BEST 20 중 6개, 캐리오버 매출비중 37%, 원가회수율 183%</li>
+          <li>STRIPE 3STAR MOHAIR BEANIE 8,351개 (판매율 66%)</li>
+          <li>DANCING SKELETONS ZIP POLO KNIT 3,537개 (75%)</li>
+          <li>NGC SLING BAG 1,917개 (76%)</li>
+        </ul>
+        <p class="xs muted" style="margin-top:10px">27년 계획: 니트·비니 그래픽 변경 소량 재발매 후 반응 확인</p>
+      </div>
+      <div class="card rv">
+        <span class="tag plan">상품·콜라보 운영</span>
+        <div class="h3" style="margin-top:10px">적게, 검증된 것 중심으로</div>
+        <ul class="dash">
+          <li>27SS SKU 211 → 149개(−29%), 기획원가 9.28 → 5.93억</li>
+          <li>FFATS 35 → 17 SKU, 목표 수량판매율 66% → 74%</li>
+          <li>콜라보: 마복필(1월)·원피스(3월)·천계영(5월)·POONSPEEDS(6월)·크리에이터(9월)</li>
+          <li>IP 협업은 이슈·매출 기여도 기준 선별, 이슈형/매출형 초기 생산 차등</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tablewrap block rv">
+      <table class="align-table">
+        <thead><tr><th>2027 전략</th><th>실행 담당</th><th>원천 그래픽의 역할</th></tr></thead>
+        <tbody>
+          <tr><td>대표상품·시그니처 개발</td><td>김은정 (시즌·메인 상품)</td><td><span class="dot"></span>브랜드 고유 그래픽으로 시그니처 정체성 형성</td></tr>
+          <tr><td>시즌리스 캐리오버·리오더</td><td>김은정 · 디자인파트</td><td><span class="dot"></span>반복 판매에 맞는 일관된 그래픽 자산 관리</td></tr>
+          <tr><td>스팟·익스클루시브</td><td>우지원 (스팟) · 김민정 (익스클루시브)</td><td><span class="dot"></span>익스클루시브 그래픽 개발, 짧은 일정의 수정 대응</td></tr>
+          <tr><td>콜라보레이션 운영 효율화</td><td>우지원 · 김다솜 · 김민정</td><td><span class="dot"></span>콜라보 그래픽 개발 및 감수 대응</td></tr>
+          <tr><td>자체 그래픽·브랜드 콘텐츠</td><td>서재이 · 우지원 (비주얼)</td><td><span class="dot"></span>외부 IP를 대체하는 브랜드 고유 원천 콘텐츠 제작</td></tr>
+          <tr><td>이스트쿤스트 재운영</td><td>김다솜 (메인·주차별 스팟 드롭)</td><td><span class="dot o"></span>해당 없음 — 서재이 업무 범위는 NGC</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note rv"><b>CHECK</b> 외부 IP 비용 절감 규모는 확인이 필요합니다. 외부 IP 축소분만큼 매출이 동일하게 유지된다고 가정하지 않으며, 2027 손익계획에 이미 반영된 절감액을 추가 효과로 중복 계산하지 않습니다.</div>
+  </div>
+</section>
+
+<!-- ============ 06 COST ============ -->
+<section class="slide alt" id="s6">
+  <div class="wrap">
+    <div class="kicker en rv">06 — Cost Efficiency</div>
+    <h2 class="title rv">비용을 줄이되,<br>핵심 제작 역량까지 함께 줄이지 않습니다.</h2>
+    <p class="lead rv">서재이 디자이너 계약비는 인건비가 아닌 <strong>기타판관비</strong>로 처리됩니다. 인건비율 개선과 외주비 운영은 구분해 관리하되, 외부 디자이너도 실제 업무를 수행하는 리소스이므로 <strong>회계 분류만으로 부담이 없다고 보지 않습니다.</strong> 판단 기준은 비용 항목의 이름이 아니라 그 비용이 담당하는 업무의 가치입니다.</p>
+
+    <div class="ledger block">
+      <div class="card rv">
+        <div class="label">NGC 인건비 <span class="tag plan" style="margin-left:6px">PLAN</span></div>
+        <div class="big"><span class="v num">12.78 → 12.32</span><span class="muted small">억 원 (−0.46)</span></div>
+        <div class="minibar"><i style="width:100%;background:var(--gray-bar)"></i></div>
+        <div class="minibar"><i style="width:96.4%;background:var(--navy)"></i></div>
+        <p class="small muted">NGC 배부 인건비. 2027 ISTKUNST 인건비는 별도 1.50억 원 계획.</p>
+      </div>
+      <div class="card rv">
+        <div class="label">NGC 기타판관비 <span class="tag plan" style="margin-left:6px">PLAN</span></div>
+        <div class="big"><span class="v num">12.72 → 8.11</span><span class="muted small">억 원 (−4.61, −36%)</span></div>
+        <div class="minibar"><i style="width:100%;background:var(--gray-bar)"></i></div>
+        <div class="minibar"><i style="width:63.8%;background:var(--navy)"></i></div>
+        <p class="small muted">서재이 계약비 연 0.42억 원이 계상되는 항목. 반영 시 2027 목표 대비 약 5.2% 규모.</p>
+      </div>
+    </div>
+
+    <div class="split block rv">
+      <div>
+        <div class="label">효율화 대상 · 2027 계획 방향</div>
+        <div class="h3">줄이는 비용</div>
+        <ul class="dash" style="margin-top:10px">
+          <li>외부 IP 관련 비용 — 선택적 운영으로 의존도 조정</li>
+          <li>신규 SKU·초도 생산 물량 축소</li>
+          <li>콜라보레이션 운영 효율화</li>
+          <li>기타판관비 전반 효율화 (12.72 → 8.11억)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">유지 대상 · 핵심 기능</div>
+        <div class="h3">지키는 역량</div>
+        <ul class="dash" style="margin-top:10px">
+          <li>원천 그래픽 개발 기능 — 월 350만 원 · 12개월 (연 0.42억)</li>
+          <li>내부 디자인파트 4명 — 브랜드별 메인 디자인</li>
+          <li>대표상품·캐리오버·스팟·익스클루시브 개발 역량</li>
+          <li>자체 콘텐츠로 외부 IP를 대체하는 기반</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note rv"><b>CHECK</b> ① 2027 기타판관비 8.11억 원에 서재이 계약비가 이미 반영됐는지 ② 외부 IP 비용 절감액 ③ 기타판관비의 구체 절감 항목 ④ 디자인파트 인건비의 브랜드별(NGC/ISTKUNST) 배부 기준 — 네 가지 모두 확인이 필요합니다. 미반영 시 계약비 0.42억 원을 포함한 수정 손익을 별도 보고하겠습니다.</div>
+  </div>
+</section>
+
+<!-- ============ 07 Q&A ============ -->
+<section class="slide" id="s7">
+  <div class="wrap">
+    <div class="kicker en rv">07 — Management Perspective</div>
+    <h2 class="title rv">본부장님의 다섯 가지 우려에 답합니다.</h2>
+    <div class="row-actions no-print rv" style="margin:16px 0 22px;display:flex;gap:8px">
+      <button class="btn ghost" type="button" id="qaAll">모두 펼치기</button>
+    </div>
+    <div class="qa rv" id="qa"></div>
+  </div>
+</section>
+
+<!-- ============ 08 FINAL ============ -->
+<section class="slide" id="s8">
+  <div class="wrap">
+    <div class="kicker en rv">08 — Final Proposal</div>
+    <p class="final-quote rv">“2027년 패션1팀은 기존 인력을 유지하면서, <em>두 브랜드의 개발 구조를 명확히 하고</em> 자체 콘텐츠 경쟁력을 강화하겠습니다.”</p>
+
+    <div class="four rv">
+      <div><div class="num">01</div><div class="t">브랜드별 리소스 재배분</div><div class="d">ISTKUNST 김다솜 · NGC 3인 체계</div></div>
+      <div><div class="num">02</div><div class="t">내부 디자이너 전문 업무 분리</div><div class="d">시즌 / 콜라보·스팟 / 익스클루시브·액세서리</div></div>
+      <div><div class="num">03</div><div class="t">원천 그래픽 개발 역량 유지</div><div class="d">서재이 디자이너 NGC 그래픽 전담</div></div>
+      <div><div class="num">04</div><div class="t">외부 IP 효율화·수익성 관리</div><div class="d">대표상품·적중률·일정·수익성 성과 관리</div></div>
+    </div>
+
+    <div class="request rv">
+      <div>
+        <div class="label" style="margin-bottom:12px">Decision Request</div>
+        <p class="rq">“2027년 내부 디자인파트의 현행 인력과 <em>서재이 디자이너의 기존 연간 계약 및 계약 금액 유지</em>를 요청드립니다.”</p>
+        <p class="small muted" style="margin-top:14px">현재 디자인 조직의 유지는 단순한 인력 유지가 아니라, 2027년 두 브랜드의 사업 운영과 상품 개발을 위한 핵심 역량 유지입니다.</p>
+      </div>
+      <ol class="checks">
+        <li>내부 디자인파트 4명 유지</li>
+        <li>이스트쿤스트 재운영에 맞춘 브랜드별 업무 재배분</li>
+        <li>NGC 내부 상품 디자이너 3명의 전문 업무 분담</li>
+        <li>서재이 디자이너 원천 그래픽 개발 전담 유지 — 월 350만 원 · 12개월</li>
+        <li>외부 IP 비용 효율화 및 자체 콘텐츠 개발 강화</li>
+        <li>주력상품 개발·판매 적중률 중심 성과 관리</li>
+      </ol>
+    </div>
+
+    <div class="gov rv">
+      <div><b>확인 후 보고 사항</b> — 2027 기타판관비 내 서재이 계약비 반영 여부, 외부 IP 비용 절감액, 기타판관비 절감 항목을 확인해 손익계획과 함께 보고드리겠습니다.</div>
+      <div><b>계약 공정성</b> — 본 제안은 업무 범위와 사업 필요성만을 근거로 합니다. 이해상충 가능성이 있는 경우 회사 절차에 따라 공개하며, 계약의 최종 평가·승인은 독립적으로 이루어져야 합니다.</div>
+    </div>
+
+    <div class="foot"><span>2027 FASHION TEAM 1 · DESIGN RESOURCE &amp; CORE GRAPHIC STRATEGY</span><span>단위 억 원 · VAT 제외 · 2027 ME 시나리오 · 출처: 브랜드별 2027 사업계획(26.11)</span></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* ---------- people ---------- */
+  var people = [
+    {brand:'ist', role:'디자인파트 파트장 · ISTKUNST 메인', nm:'김다솜', tag:'파트장',
+     focus:'이스트쿤스트 재운영과 두 브랜드 디자인 일정·우선순위 관리',
+     val:'두 브랜드의 일정과 우선순위를 관리하며 이스트쿤스트 재운영을 담당',
+     items:['이스트쿤스트 메인 상품 디자인','주차별 스팟 드롭 디자인 및 일정 관리','디자인파트 전체 일정 관리','프로젝트별 업무 우선순위 조정','나이스고스트클럽 콜라보레이션 업무 병행','전체 상품 개발 일정 및 프로덕트 관리']},
+    {brand:'ngc', role:'NGC 메인 디자이너', nm:'김은정', tag:'시즌·메인',
+     focus:'시즌 컬렉션과 브랜드 대표상품 개발 주도',
+     val:'시즌 컬렉션과 브랜드 대표상품 개발을 주도',
+     items:['나이스고스트클럽 시즌 콘셉트','시즌 컬렉션 기획 및 상품 디자인','다이마루 및 메인 상품 개발','FFATS 라인 기획과 디자인','시즌 무드보드 및 브랜드 톤 관리','컬러·소재·실루엣 및 상품 완성도 관리']},
+    {brand:'ngc', role:'NGC 콜라보레이션·스팟 메인', nm:'우지원', tag:'콜라보·스팟',
+     focus:'콜라보레이션·스팟 상품 개발과 브랜드 비주얼 운영',
+     val:'콜라보·스팟 상품 개발과 브랜드 비주얼 운영을 담당',
+     items:['콜라보레이션 상품 기획 및 디자인','외부 IP 아트워크의 상품 적용','스팟 상품 기획 및 개발','디자인 수정 및 상품화','촬영 기획과 비주얼 디렉팅','그래픽 적용 상품의 비주얼 완성도 관리']},
+    {brand:'ngc', role:'NGC 익스클루시브·액세서리 메인', nm:'김민정', tag:'익스클루시브·ACC',
+     focus:'익스클루시브·액세서리 개발과 전체 상품군 개발 지원',
+     val:'익스클루시브·액세서리 개발과 전체 상품군 개발 지원을 담당',
+     items:['익스클루시브 상품 기획 및 디자인','액세서리 및 잡화 개발','리미티드 상품 기획','콜라보레이션 상품 개발 지원','시즌별 상품 개발 업무 지원','샘플 수정 및 개발 일정 대응']}
+  ];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  people.forEach(function(p,i){
+    var el=document.createElement('article');
+    el.className='person';
+    el.innerHTML='<div class="role">'+esc(p.role)+'</div>'+
+      '<div class="nm">'+esc(p.nm)+'<span>'+esc(p.tag)+'</span></div>'+
+      '<div class="focus">'+esc(p.focus)+'</div>'+
+      '<div class="val">'+esc(p.val)+'</div>'+
+      '<div class="detail" id="pd'+i+'"><div><ul class="dash">'+p.items.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div></div>'+
+      '<button class="toggle" type="button" aria-expanded="false" aria-controls="pd'+i+'">업무 상세</button>';
+    el.querySelector('.toggle').addEventListener('click',function(){
+      var o=el.classList.toggle('open'); this.setAttribute('aria-expanded',o);
+    });
+    document.getElementById(p.brand==='ist'?'istPeople':'ngcPeople').appendChild(el);
+  });
+
+  /* ---------- finance chart ---------- */
+  var fin=[['매출',78.28,81.82],['공헌이익',20.07,23.00],['인건비',12.78,12.32],['기타판관비',12.72,8.11],['영업이익',-5.42,2.56]];
+  var MIN=-10, MAX=90, R=MAX-MIN;
+  function pct(v){return (v-MIN)/R*100}
+  var fc=document.getElementById('finChart'), bars=[];
+  fin.forEach(function(r,idx){
+    var lab=document.createElement('div'); lab.className='rl'; lab.textContent=r[0]; fc.appendChild(lab);
+    [1,2].forEach(function(k){
+      var v=r[k], t=document.createElement('div'); t.className='track';
+      var z=document.createElement('div'); z.className='zero'; z.style.left=pct(0)+'%';
+      var b=document.createElement('div'); b.className='bar '+(k===1?'y26':'y27')+(v<0?' negv':'');
+      b.style.left=pct(0)+'%'; b.style.width='0%';
+      var l=document.createElement('div'); l.className='bv'; l.textContent=(v>0&&r[0]==='영업이익'?'+':'')+v.toFixed(2).replace('-','−');
+      if(v<0){l.style.right=(100-pct(v))+'%'; l.style.paddingRight='6px'; l.style.color='var(--neg)';}
+      else{l.style.left=pct(v)+'%'; l.style.paddingLeft='6px'; l.style.color=k===2?'var(--navy)':'var(--ink-3)';}
+      t.appendChild(b); t.appendChild(z); t.appendChild(l); fc.appendChild(t);
+      bars.push({b:b,v:v});
+    });
+    if(idx<fin.length-1){var g=document.createElement('div'); g.className='gap'; fc.appendChild(g);}
+  });
+  function drawFin(){bars.forEach(function(o){var a=Math.min(0,o.v),w=Math.abs(o.v)/R*100;o.b.style.left=pct(a)+'%';o.b.style.width=w+'%';})}
+
+  /* ---------- graphic data ---------- */
+  var gfx={
+    '26':{unit:'개',rows:[['우븐·니트',7,6],['다이마루',33,22],['액세서리',18,8],['플래그십 개발 상품',13,13]],
+      extra:['플래그십 인테리어 포스터','2026FW 그래픽 개발','룩백 콜라보레이션','호시마치 스이세이 콜라보레이션'],
+      scope:'집계 기준: 전체 아이템. 다이마루는 베이직과 기존 캐리오버 일부 제외.'},
+    '27':{unit:'SKU',rows:[['우븐·니트',8,5],['다이마루',41,25]],
+      extra:['익스클루시브 상품','마복필 콜라보레이션','NGC 6주년 행사 관련 기획','시즌별 그래픽·브랜드 콘텐츠 개발'],
+      scope:'집계 기준: 정규 의류 SKU. 익스클루시브·콜라보 등 추가 개발 업무는 별도.'}
+  };
+  var C=2*Math.PI*50;
+  function drawGfx(key){
+    var d=gfx[key], tot=0, ap=0, html='';
+    d.rows.forEach(function(r){tot+=r[1];ap+=r[2];
+      html+='<div class="grow"><span>'+esc(r[0])+'</span><div class="gt"><i data-w="'+(r[2]/r[1]*100)+'"></i></div><span class="gn num">'+r[2]+' / '+r[1]+'</span></div>';});
+    html+='<div class="grow total"><span>합계</span><div class="gt"><i data-w="'+(ap/tot*100)+'"></i></div><span class="gn num">'+ap+' / '+tot+'</span></div>';
+    var box=document.getElementById('gfxRows'); box.innerHTML=html;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){box.querySelectorAll('i').forEach(function(i){i.style.width=i.dataset.w+'%'})})});
+    var p=ap/tot;
+    document.getElementById('donutArc').setAttribute('stroke-dasharray',(p*C).toFixed(2)+' '+C.toFixed(2));
+    document.getElementById('donutPct').textContent=Math.round(p*100)+'%';
+    document.getElementById('donutSub').textContent=ap+' / '+tot+d.unit+' 그래픽 적용';
+    document.getElementById('gfxExtra').innerHTML='<span class="label" style="width:100%">추가 개발 업무</span>'+d.extra.map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join('');
+    document.getElementById('gfxScope').textContent=d.scope;
+  }
+  document.querySelectorAll('.season-tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.season-tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+      drawGfx(b.dataset.season);
+    });
+  });
+
+  /* ---------- Q&A ---------- */
+  var qa=[
+    {q:'현재 디자인 인원이 많은 것 아닌가?',
+     f:'2027년 이스트쿤스트 신규 상품 운영 재개(27SS 신규 37SKU, 스팟 20SKU, 주차별 드롭). 패션1팀 16명 중 디자인파트 4명. NGC는 김은정·우지원·김민정 3명이 상품군 분담, 김다솜 파트장은 ISTKUNST 메인과 공통 일정 관리 담당.',
+     a:'4명 전원이 나이스고스트클럽에 투입되는 구조가 아닙니다. 두 브랜드에 리소스가 재배분되며, NGC는 시즌 / 콜라보·스팟 / 익스클루시브·액세서리를 각 1명이 맡습니다.',
+     k:'전체 인원수가 아니라 담당 브랜드와 업무 범위로 판단해야 합니다.'},
+    {q:'서재이 디자이너를 왜 12개월 계약해야 하는가?',
+     f:'정규 시즌 그래픽, 콜라보·익스클루시브 그래픽, 플래그십 포스터, 수정·감수 대응을 담당. 다른 브랜드·프로젝트 병행 없음. 2026SS 외 FW 그래픽·콜라보 2건, 2027SS 외 익스클루시브·콜라보·6주년 기획 등 연중 업무 발생.',
+     a:'정규 시즌에만 일시 참여하는 인력이 아닙니다. 시즌·콜라보·스팟·익스클루시브 개발이 연중 이어지므로, 상품 개발 일정에 안정적으로 대응하려면 연간 전담 구조가 필요합니다.',
+     k:'연중 운영되는 개발 일정에 맞춘 연간 전담 계약입니다.'},
+    {q:'내부 디자이너로 충분하지 않은가?',
+     f:'내부 디자이너: 상품 기획, 소재·실루엣·샘플·생산 개발, 콜라보 진행. 서재이: 해당 상품에 적용할 원천 그래픽 개발. 2026SS 71개 중 49개(약 69%) 그래픽 적용.',
+     a:'두 업무는 연결되어 있지만 산출물(그래픽 자산 vs 상품)과 주요 책임(시각적 일관성 vs 상품 완성도·일정)이 구분됩니다. 서재이 디자이너는 추가 상품 디자이너가 아니라 여러 상품군에 공통으로 필요한 그래픽 기능입니다.',
+     k:'역할 중복이 아니라 앞뒤로 이어지는 분업입니다.'},
+    {q:'2026년에도 목표 달성에 실패했다.',
+     f:'NGC 2026 예상 영업이익 −5.42억 원(−6.9%). 공헌이익률 25.6%를 확보했으나 인건비 12.78억·기타판관비 12.72억 원 부담. ISTKUNST도 −8.2억 원(재고 소진 운영).',
+     a:'손익 부진을 인정합니다. 2027년에는 27SS SKU −29%·기획수량 −49%, 캐리오버 운영, 고정비 −19.8%, 브랜드별 인력 배분, IP 활용 방식을 조정해 공헌이익률 28.1%, 영업이익 +2.56억 원을 계획했습니다.',
+     k:'조직을 그대로 두자는 제안이 아니라, 운영 방식을 바꾸면서 핵심 개발 역량을 유지하자는 제안입니다.'},
+    {q:'비용 절감이 필요하다.',
+     f:'NGC 고정비(인건비+기타판관비) 25.5 → 20.4억 원(−19.8%), 기타판관비 12.72 → 8.11억 원(−4.61억), 광고비 6.70 → 4.42억 원 계획. 서재이 계약비 연 0.42억 원(기타판관비). 계약비 반영 여부·IP 절감액은 확인 필요.',
+     a:'기타판관비 효율화와 외부 IP 의존도 조정을 계획하고 있습니다. 다만 모든 지출을 같은 기준으로 줄이기보다, 브랜드 핵심 상품 경쟁력을 만드는 비용과 효율화가 필요한 비용을 구분해 관리해야 합니다.',
+     k:'비용은 줄이되, 자체 콘텐츠로 전환하는 데 필요한 제작 역량은 남깁니다.'}
+  ];
+  var qaBox=document.getElementById('qa');
+  qa.forEach(function(it,i){
+    var el=document.createElement('div'); el.className='q'+(i===0?' open':'');
+    el.innerHTML='<button type="button" aria-expanded="'+(i===0)+'" aria-controls="qb'+i+'"><span class="qn">Q'+(i+1)+'</span><span class="qt">'+esc(it.q)+'</span><span class="qi">+</span></button>'+
+      '<div class="qa-body" id="qb'+i+'"><div><div class="qa-inner"><div class="sp"></div>'+
+      '<div class="col"><div class="label"><span class="tag fact">확인된 사실</span></div><div class="ans small muted">'+esc(it.f)+'</div></div>'+
+      '<div class="col"><div class="label"><span class="tag plan">설득 논리</span></div><div class="ans">'+esc(it.a)+'</div><div class="key">'+esc(it.k)+'</div></div>'+
+      '</div></div></div>';
+    el.querySelector('button').addEventListener('click',function(){var o=el.classList.toggle('open');this.setAttribute('aria-expanded',o)});
+    qaBox.appendChild(el);
+  });
+  document.getElementById('qaAll').addEventListener('click',function(){
+    var all=qaBox.querySelectorAll('.q'), anyClosed=[].some.call(all,function(q){return !q.classList.contains('open')});
+    all.forEach(function(q){q.classList.toggle('open',anyClosed);q.querySelector('button').setAttribute('aria-expanded',anyClosed)});
+    this.textContent=anyClosed?'모두 접기':'모두 펼치기';
+  });
+
+  /* ---------- nav / progress / reveal ---------- */
+  var secs=[].slice.call(document.querySelectorAll('section.slide')), links=[].slice.call(document.querySelectorAll('#nav a'));
+  var prog=document.getElementById('progress'), finDrawn=false, gfxDrawn=false;
+  function onScroll(){
+    var h=document.documentElement, st=h.scrollTop||document.body.scrollTop, max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?st/max*100:0)+'%';
+    var cur=0; secs.forEach(function(s,i){if(s.getBoundingClientRect().top<window.innerHeight*0.4)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    var on=links[cur]; if(on&&on.scrollIntoView&&window.innerWidth<760){var n=on.parentNode;n.scrollLeft=on.offsetLeft-n.clientWidth/2+on.clientWidth/2}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var reveal=function(el){el.classList.add('in')};
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){reveal(e.target);io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+      if(e.target.id==='s2'&&!finDrawn){finDrawn=true;drawFin()}
+      if(e.target.id==='s4'&&!gfxDrawn){gfxDrawn=true;drawGfx('26')}
+    })},{threshold:.15});
+    io2.observe(document.getElementById('s2')); io2.observe(document.getElementById('s4'));
+  } else { document.querySelectorAll('.rv').forEach(reveal); drawFin(); drawGfx('26'); finDrawn=gfxDrawn=true; }
+
+  /* keyboard: ← → / PageUp PageDown jump sections */
+  document.addEventListener('keydown',function(e){
+    if(/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    var d=(e.key==='ArrowRight'||e.key==='PageDown')?1:(e.key==='ArrowLeft'||e.key==='PageUp')?-1:0; if(!d)return;
+    e.preventDefault();
+    var cur=links.findIndex(function(a){return a.classList.contains('on')});
+    var t=secs[Math.max(0,Math.min(secs.length-1,cur+d))]; t.scrollIntoView({behavior:'smooth'});
+  });
+
+  /* print: render everything in final state */
+  function prep(){document.querySelectorAll('.rv').forEach(reveal); if(!finDrawn){finDrawn=true;drawFin()} if(!gfxDrawn){gfxDrawn=true;drawGfx('26')}}
+  window.addEventListener('beforeprint',prep);
+  document.getElementById('printBtn').addEventListener('click',function(){prep();setTimeout(function(){window.print()},120)});
+})();
+</script>
+</body>
+</html>
